@@ -44,7 +44,7 @@ STATE_FILE = ROOT / "state" / "processed.json"
 FB_PROFILE = os.environ.get("FB_PROFILE", "https://www.facebook.com/pongthep.pramualpromp.7").rstrip("/")
 YT_PRIVACY = os.environ.get("YT_PRIVACY", "private")  # private | unlisted | public
 MAX_AGE_DAYS = 2        # never upload Facebook videos older than this automatically
-MAX_ATTEMPTS = 4        # give up on one video after this many failed runs
+MAX_ATTEMPTS = 12       # give up on one video after this many failed checks (checks run every 5 minutes)
 UA = ("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
       "(KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36")
 
@@ -240,11 +240,17 @@ def inbox_links(days: int = 3) -> tuple[list[str], str]:
             box.select("INBOX", readonly=True)
             typ, data = box.search(None, "X-GM-RAW", f'"from:{sender} newer_than:{days}d"')
             nums = data[0].split() if typ == "OK" and data and data[0] else []
+            log(f"Mailbox: {len(nums)} e-mail(s) from {sender[:3]}… in the last {days} days")
             for num in nums[-30:]:
                 typ, parts = box.fetch(num, "(BODY.PEEK[])")
                 if typ != "OK" or not parts or not isinstance(parts[0], tuple):
                     continue
-                for link in message_links(_email.message_from_bytes(parts[0][1])):
+                msg = _email.message_from_bytes(parts[0][1])
+                found = message_links(msg)
+                subject = str(make_header(decode_header(msg.get("Subject", ""))))
+                if not found and not subject.startswith("[P mass]"):
+                    log(f"  no video link in e-mail {subject[:40]!r} {msg.get('Date', '')}")
+                for link in found:
                     if link not in links:
                         links.append(link)
     except Exception as e:  # noqa: BLE001
