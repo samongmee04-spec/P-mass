@@ -240,11 +240,17 @@ def inbox_links(days: int = 3) -> tuple[list[str], str]:
             box.select("INBOX", readonly=True)
             typ, data = box.search(None, "X-GM-RAW", f'"from:{sender} newer_than:{days}d"')
             nums = data[0].split() if typ == "OK" and data and data[0] else []
+            log(f"Mailbox: {len(nums)} e-mail(s) from {sender[:3]}… in the last {days} days")
             for num in nums[-30:]:
                 typ, parts = box.fetch(num, "(BODY.PEEK[])")
                 if typ != "OK" or not parts or not isinstance(parts[0], tuple):
                     continue
-                for link in message_links(_email.message_from_bytes(parts[0][1])):
+                msg = _email.message_from_bytes(parts[0][1])
+                found = message_links(msg)
+                subject = str(make_header(decode_header(msg.get("Subject", ""))))
+                if not found and not subject.startswith("[P mass]"):
+                    log(f"  no video link in e-mail {subject[:40]!r} {msg.get('Date', '')}")
+                for link in found:
                     if link not in links:
                         links.append(link)
     except Exception as e:  # noqa: BLE001
