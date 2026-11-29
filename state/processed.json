@@ -36,10 +36,10 @@
   },
   "https://www.facebook.com/share/v/1Kxs7PYLKi/": {
    "attempts": 0,
-   "status": "done",
-   "title": "มิสซาวัดน.อันนา ท่าจีน วันอาทิตย์ที่ 29 พ.ย. 2026 : 9.00 น สัปดาห์ที่ 1 เตรียมรับเสด็จพระคริสตเจ้า",
-   "uploaded_at": "2026-11-29T10:16+07:00",
-   "youtube_id": "bwgcUQAWZaw"
+   "partial_youtube_id": "bwgcUQAWZaw",
+   "replace": true,
+   "status": "new",
+   "title": "มิสซาวัดน.อันนา ท่าจีน วันอาทิตย์ที่ 29 พ.ย. 2026 : 9.00 น สัปดาห์ที่ 1 เตรียมรับเสด็จพระคริสตเจ้า"
   },
   "https://www.facebook.com/share/v/1MR86d7oVj/": {
    "attempts": 0,

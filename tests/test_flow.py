@@ -141,3 +141,33 @@ def test_get_info_retries_with_post_address(monkeypatch):
     info = pmass.get_info("https://www.facebook.com/share/v/1Q9J8Goia1/", None)
     assert info["_source_url"] == "https://www.facebook.com/100003864790229/posts/2350792388791818/"
     assert len(seen) == 2
+
+
+def test_live_without_status_waits_until_it_has_ended(monkeypatch, tmp_path):
+    # Read via the post address: no live_status, length = what has been streamed so far.
+    started = datetime(2026, 11, 23, 7, 0, tzinfo=pmass.THAI_TZ)  # fake "now" is 8:00
+    infos = {"555555555": info("555555555", status=None, ts=started)}
+    infos["555555555"]["duration"] = 3540  # streamed 59 min, i.e. still live
+    emails, uploads, _ = setup(monkeypatch, tmp_path, [], infos)
+    monkeypatch.setattr(sys, "argv", ["pmass.py", "--url", "https://www.facebook.com/watch/?v=555555555"])
+    pmass.main()
+    assert uploads == [] and pmass.load_state()["videos"]["555555555"]["status"] == "waiting"
+
+    infos["555555555"]["duration"] = 2400  # ended 20 min ago, first time this length is seen
+    pmass.main()
+    assert uploads == []
+    pmass.main()  # same length on the next check -> finished
+    assert len(uploads) == 1
+
+
+def test_replace_uploads_again_despite_same_title(monkeypatch, tmp_path):
+    infos = {"666666666": info("666666666")}
+    emails, uploads, _ = setup(monkeypatch, tmp_path, [], infos)
+    title = pmass.make_title(CAPTION, datetime(2026, 11, 23, 6, 30, tzinfo=pmass.THAI_TZ)).title
+    monkeypatch.setattr(pmass, "channel_info", lambda yt: ("Pongthep", "UC1", [title]))
+    state = pmass.load_state()
+    state["videos"]["666666666"] = {"status": "new", "attempts": 0, "replace": True}
+    pmass.save_state(state)
+    monkeypatch.setattr(sys, "argv", ["pmass.py", "--url", "https://www.facebook.com/watch/?v=666666666"])
+    pmass.main()
+    assert len(uploads) == 1 and "replace" not in pmass.load_state()["videos"]["666666666"]
