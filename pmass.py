@@ -44,6 +44,8 @@ STATE_FILE = ROOT / "state" / "processed.json"
 FB_PROFILE = os.environ.get("FB_PROFILE", "https://www.facebook.com/pongthep.pramualpromp.7").rstrip("/")
 YT_PRIVACY = os.environ.get("YT_PRIVACY", "private")  # private | unlisted | public
 MAX_AGE_DAYS = 2        # never upload Facebook videos older than this automatically
+LIVE_END_GRACE = timedelta(minutes=10)     # upload only when the stream ended at least this long ago
+LIVE_SURELY_ENDED = timedelta(minutes=30)  # ...and skip the "length stopped growing" check after this
 MAX_ATTEMPTS = 12       # give up on one video after this many failed checks (checks run every 5 minutes)
 UA = ("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
       "(KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36")
@@ -468,6 +470,22 @@ def process(vid: str, url: str, state: dict, cookies: str | None, manual: bool, 
         log("Still live / replay not ready yet - will try again next run")
         rec["status"] = "waiting"
         return
+    # When the video is read via the post address, Facebook gives no live status at all and the
+    # length is just "how much has been streamed so far". So only treat the live as finished when
+    # (a) its start time + length is at least LIVE_END_GRACE ago, and (b) the length has not changed
+    # since the previous check (or the live clearly ended long ago).
+    duration = float(info["duration"])
+    seen, rec["seen_duration"] = rec.get("seen_duration"), duration
+    ended_ago = (datetime.now(THAI_TZ) - (started + timedelta(seconds=duration))) if started else None
+    stable = seen is not None and abs(float(seen) - duration) < 1
+    if ended_ago is not None and ended_ago < LIVE_END_GRACE:
+        log(f"Live seems to be still going (stream reaches {int(ended_ago.total_seconds() // 60)} min ago) - will try again")
+        rec["status"] = "waiting"
+        return
+    if not stable and (ended_ago is None or ended_ago < LIVE_SURELY_ENDED):
+        log("Waiting one more check to make sure the video length has stopped growing")
+        rec["status"] = "waiting"
+        return
     if not manual:
         if "มิสซา" not in caption:
             log("Not a Mass video - skipped")
@@ -493,7 +511,7 @@ def process(vid: str, url: str, state: dict, cookies: str | None, manual: bool, 
 
     yt = youtube()
     channel, channel_id, recent_titles = channel_info(yt)
-    if t.title in recent_titles:
+    if t.title in recent_titles and not rec.get("replace"):
         log("Same title already on YouTube - skipped (probably uploaded by hand)")
         rec.update(status="skipped_duplicate", title=t.title)
         return
@@ -508,6 +526,7 @@ def process(vid: str, url: str, state: dict, cookies: str | None, manual: bool, 
         shutil.rmtree(work, ignore_errors=True)  # video deleted right after upload
         log("Temporary video files deleted")
 
+    rec.pop("replace", None)
     rec.update(status="done", youtube_id=yt_id, title=t.title,
                uploaded_at=datetime.now(THAI_TZ).isoformat(timespec="minutes"))
     save_state(state)
