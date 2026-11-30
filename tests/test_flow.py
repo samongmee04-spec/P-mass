@@ -181,3 +181,26 @@ def test_mailbox_link_to_old_video_sends_explanation(monkeypatch, tmp_path):
     monkeypatch.setattr(sys, "argv", ["pmass.py", "--url", "https://www.facebook.com/watch/?v=777777777"])
     pmass.main()
     assert uploads == [] and "ขึ้น YouTube แล้ว" in emails[-1][0]
+
+
+def test_check_hours():
+    t = lambda h, m: datetime(2026, 11, 30, h, m, tzinfo=pmass.THAI_TZ)
+    spec = "07:00-10:00,17:00-20:00"
+    assert pmass.in_check_hours(t(7, 0), spec) and pmass.in_check_hours(t(9, 59), spec)
+    assert pmass.in_check_hours(t(17, 30), spec)
+    assert not pmass.in_check_hours(t(10, 0), spec) and not pmass.in_check_hours(t(12, 0), spec)
+    assert not pmass.in_check_hours(t(20, 0), spec) and not pmass.in_check_hours(t(6, 59), spec)
+
+
+def test_outside_hours_skips_unless_something_is_waiting(monkeypatch, tmp_path):
+    emails, uploads, _ = setup(monkeypatch, tmp_path, [], {})  # fake now = 8:00
+    monkeypatch.setattr(pmass, "CHECK_HOURS", "17:00-20:00")
+    called = []
+    monkeypatch.setattr(pmass, "inbox_targets", lambda s: called.append(1) or ([], 0, ""))
+    pmass.main()
+    assert called == []
+    state = pmass.load_state()
+    state["videos"]["x"] = {"status": "waiting", "attempts": 0}
+    pmass.save_state(state)
+    pmass.main()
+    assert called == [1]

@@ -549,6 +549,25 @@ def process(vid: str, url: str, state: dict, cookies: str | None, manual: bool, 
     )
 
 
+# Mailbox checks only run in these Thai-time windows (set in the workflow), e.g. "07:00-10:00,17:00-20:00".
+# Outside them a check still runs while a sent live is waiting to end, so it is never left behind.
+CHECK_HOURS = os.environ.get("CHECK_HOURS", "")
+
+
+def in_check_hours(now: datetime, spec: str = "") -> bool:
+    spec = spec or CHECK_HOURS
+    if not spec.strip():
+        return True
+    minutes = now.hour * 60 + now.minute
+    for part in spec.split(","):
+        start, _, end = part.strip().partition("-")
+        h1, m1 = (int(x) for x in start.split(":"))
+        h2, m2 = (int(x) for x in end.split(":"))
+        if h1 * 60 + m1 <= minutes < h2 * 60 + m2:
+            return True
+    return False
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--url", help="process this one Facebook video link now (manual mode)")
@@ -558,6 +577,11 @@ def main() -> int:
     state = load_state()
     cookies = cookie_file()
     today = datetime.now(THAI_TZ).strftime("%Y-%m-%d")
+
+    pending = [v for v in state["videos"].values() if v.get("status") in ("waiting", "error")]
+    if not (args.url or args.dry_run) and not pending and not in_check_hours(datetime.now(THAI_TZ)):
+        log(f"Outside checking hours ({CHECK_HOURS}) and nothing waiting - skipped")
+        return 0
 
     if args.url:
         url = args.url.strip()
