@@ -200,7 +200,11 @@ def test_outside_hours_skips_unless_something_is_waiting(monkeypatch, tmp_path):
     pmass.main()
     assert called == []
     state = pmass.load_state()
-    state["videos"]["x"] = {"status": "waiting", "attempts": 0}
+    state["videos"]["old"] = {"status": "error", "attempts": 1}  # stale, no recent check
+    pmass.save_state(state)
+    pmass.main()
+    assert called == []
+    state["videos"]["x"] = {"status": "waiting", "attempts": 0, "last_check": "2026-11-23T07:55+07:00"}
     pmass.save_state(state)
     pmass.main()
     assert called == [1]

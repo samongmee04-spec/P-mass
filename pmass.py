@@ -455,6 +455,7 @@ def live_start(info: dict) -> datetime | None:
 
 def process(vid: str, url: str, state: dict, cookies: str | None, manual: bool, dry_run: bool) -> None:
     rec = state["videos"].setdefault(vid, {"status": "new", "attempts": 0})
+    rec["last_check"] = datetime.now(THAI_TZ).isoformat(timespec="minutes")
     if rec.get("status") == "done" and not dry_run:
         log("Already uploaded:", rec.get("youtube_id"))
         return
@@ -578,7 +579,9 @@ def main() -> int:
     cookies = cookie_file()
     today = datetime.now(THAI_TZ).strftime("%Y-%m-%d")
 
-    pending = [v for v in state["videos"].values() if v.get("status") in ("waiting", "error")]
+    now = datetime.now(THAI_TZ)
+    pending = [v for v in state["videos"].values() if v.get("status") in ("waiting", "error")
+               and v.get("last_check") and now - datetime.fromisoformat(v["last_check"]) < timedelta(hours=6)]
     if not (args.url or args.dry_run) and not pending and not in_check_hours(datetime.now(THAI_TZ)):
         log(f"Outside checking hours ({CHECK_HOURS}) and nothing waiting - skipped")
         return 0
