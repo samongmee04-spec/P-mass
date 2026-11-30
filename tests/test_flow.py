@@ -171,3 +171,13 @@ def test_replace_uploads_again_despite_same_title(monkeypatch, tmp_path):
     monkeypatch.setattr(sys, "argv", ["pmass.py", "--url", "https://www.facebook.com/watch/?v=666666666"])
     pmass.main()
     assert len(uploads) == 1 and "replace" not in pmass.load_state()["videos"]["666666666"]
+
+
+def test_mailbox_link_to_old_video_sends_explanation(monkeypatch, tmp_path):
+    infos = {"777777777": info("777777777")}
+    emails, uploads, _ = setup(monkeypatch, tmp_path, [], infos)
+    title = pmass.make_title(CAPTION, datetime(2026, 11, 23, 6, 30, tzinfo=pmass.THAI_TZ)).title
+    monkeypatch.setattr(pmass, "channel_info", lambda yt: ("Pongthep", "UC1", [title]))
+    monkeypatch.setattr(sys, "argv", ["pmass.py", "--url", "https://www.facebook.com/watch/?v=777777777"])
+    pmass.main()
+    assert uploads == [] and "ขึ้น YouTube แล้ว" in emails[-1][0]
