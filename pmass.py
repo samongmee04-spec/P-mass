@@ -514,6 +514,14 @@ def process(vid: str, url: str, state: dict, cookies: str | None, manual: bool, 
     if t.title in recent_titles and not rec.get("replace"):
         log("Same title already on YouTube - skipped (probably uploaded by hand)")
         rec.update(status="skipped_duplicate", title=t.title)
+        if manual:  # the owner sent this link on purpose, so say why nothing new was uploaded
+            send_email(
+                f"[P mass] ⚠️ ลิงก์นี้เป็นคลิปที่ขึ้น YouTube แล้ว: {t.title}",
+                f"ลิงก์ที่ส่งมา: {url}\n\nลิงก์นี้พาไปที่คลิปนี้ ซึ่งมีบน YouTube อยู่แล้ว จึงไม่ได้อัปซ้ำ:\n{t.title}\n"
+                f"(ไลฟ์เริ่ม {started.strftime('%d/%m/%Y %H:%M') if started else '-'} น.)\n\n"
+                "ถ้าตั้งใจส่งไลฟ์ใหม่ อาจกดแชร์ผิดคลิป ลองเปิดไลฟ์ล่าสุดใน Facebook แล้วกดแชร์ → คัดลอกลิงก์ ส่งมาใหม่อีกครั้ง\n\n"
+                f"รายละเอียด: {run_link()}",
+            )
         return
 
     work = Path(tempfile.mkdtemp(prefix="pmass-"))  # outside the repository
