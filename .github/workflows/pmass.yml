@@ -47,7 +47,7 @@ jobs:
       YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
       YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
       YT_PRIVACY: ${{ vars.YT_PRIVACY || 'private' }}
-      CHECK_HOURS: "07:00-10:00,17:00-20:00"  # Thai time; a live still waiting to end is checked until it is uploaded
+      CHECK_HOURS: "07:00-10:00,17:00-21:30"  # Thai time; a live still waiting to end is checked until it is uploaded
       GMAIL_ADDRESS: ${{ secrets.GMAIL_ADDRESS }}
       GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
       NOTIFY_TO: ${{ secrets.NOTIFY_TO }}
