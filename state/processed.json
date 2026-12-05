@@ -35,6 +35,12 @@
    "status": "skipped_duplicate",
    "title": "มิสซาวัด น.อันนา ท่าจีน วันเสาร์ที่ 28 พ.ย. 2026 : 19.00 น"
   },
+  "https://www.facebook.com/share/v/1BCxXj6wFt/": {
+   "attempts": 0,
+   "last_check": "2026-12-05T20:22+07:00",
+   "seen_duration": 6134.058,
+   "status": "waiting"
+  },
   "https://www.facebook.com/share/v/1CaQEKRCCn/": {
    "attempts": 0,
    "status": "skipped_duplicate",
