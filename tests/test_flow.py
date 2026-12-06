@@ -192,6 +192,17 @@ def test_check_hours():
     assert not pmass.in_check_hours(t(20, 0), spec) and not pmass.in_check_hours(t(6, 59), spec)
 
 
+def test_check_hours_sunday_has_its_own_windows():
+    spec = "07:00-10:00,17:00-21:30; Sun 09:00-12:00,17:00-21:30"
+    sun = lambda h, m: datetime(2026, 12, 6, h, m, tzinfo=pmass.THAI_TZ)  # Sunday
+    sat = lambda h, m: datetime(2026, 12, 5, h, m, tzinfo=pmass.THAI_TZ)
+    assert pmass.in_check_hours(sun(9, 0), spec) and pmass.in_check_hours(sun(11, 59), spec)
+    assert not pmass.in_check_hours(sun(8, 0), spec) and not pmass.in_check_hours(sun(12, 0), spec)
+    assert pmass.in_check_hours(sun(20, 0), spec) and not pmass.in_check_hours(sun(21, 30), spec)
+    assert pmass.in_check_hours(sat(7, 0), spec) and not pmass.in_check_hours(sat(10, 0), spec)
+    assert not pmass.in_check_hours(sat(11, 0), spec) and pmass.in_check_hours(sat(21, 0), spec)
+
+
 def test_outside_hours_skips_unless_something_is_waiting(monkeypatch, tmp_path):
     emails, uploads, _ = setup(monkeypatch, tmp_path, [], {})  # fake now = 8:00
     monkeypatch.setattr(pmass, "CHECK_HOURS", "17:00-20:00")
