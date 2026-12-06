@@ -1,135 +1,135 @@
 {
-  "initialized": false,
-  "last_alert_day": "2026-12-02",
-  "videos": {
-    "1885751462601804": {
-      "attempts": 1,
-      "last_check": "2026-12-06T10:36+07:00",
-      "last_error": "ERROR: [facebook] 1885751462601804: This video is only available for registered users. Use --cookies-from-browser or --cookies for the authentication. See  https://github.com/yt-dlp/yt-dlp/wiki/FAQ#how-do-i-pass-cookies-to-yt-dlp  for how to manually pass cookies",
-      "status": "skipped_manual",
-      "note": "6 Dec Sunday Mass: login wall, owner uploads by hand"
-    },
-    "2108727919773497": {
-      "attempts": 0,
-      "status": "done",
-      "title": "มิสซาวัด น.อันนา ท่าจีน วันจันทร์ที่ 23 พ.ย. 2026 : 6.30 น ระลึกถึงน.เคลเมนต์ที่1 และน.โคลัมบัน",
-      "uploaded_at": "2026-11-24T11:13"
-    },
-    "https://www.facebook.com/share/v/14vZdBUJ51a/": {
-      "attempts": 0,
-      "status": "done",
-      "title": "มิสซาวัดน.อันนา ท่าจีน วันพุธ 25 พ.ย. 2026 : 6.30 น ระลึกถึง น. กาทารีนา แห่งอเล็กซานเดรีย…",
-      "uploaded_at": "2026-11-26T20:03+07:00",
-      "youtube_id": "fEDrWUgyA6Y"
-    },
-    "https://www.facebook.com/share/v/14ywqvZnbe6/": {
-      "attempts": 0,
-      "status": "done",
-      "title": "มิสซาวัดน.อันนา ท่าจีน วันอังคาร 24 พ.ย. 2026 : 18.30 น ระลึกถึง น. อันดรูว์ ดุงลัก…",
-      "uploaded_at": "2026-11-24T19:57+07:00",
-      "youtube_id": "xKpfG6fLsAw"
-    },
-    "https://www.facebook.com/share/v/19moozqDTV/": {
-      "attempts": 0,
-      "status": "done",
-      "title": "มิสซาวัด น.อันนา ท่าจีน วันศุกร์ 27 พ.ย. 2026 : 6.30 น พิธีบูชาขอบพระคุณ วัดนักบุญอันนา ท่าจีน…",
-      "uploaded_at": "2026-11-27T09:08+07:00",
-      "youtube_id": "ZCN7RPE3P9o"
-    },
-    "https://www.facebook.com/share/v/19uXSySZco/": {
-      "attempts": 0,
-      "seen_duration": 3650.703,
-      "status": "skipped_duplicate",
-      "title": "มิสซาวัด น.อันนา ท่าจีน วันเสาร์ที่ 28 พ.ย. 2026 : 19.00 น"
-    },
-    "https://www.facebook.com/share/v/1BCxXj6wFt/": {
-      "attempts": 0,
-      "last_check": "2026-12-05T20:27+07:00",
-      "seen_duration": 6134.058,
-      "status": "done",
-      "title": "มิสซาวัด น.อันนา ท่าจีน วันเสาร์ 5 ธ.ค. 2026 : 18.28 น พิธีบูชาขอบพระคุณ วัดนักบุญอันนา ท่าจีน…",
-      "uploaded_at": "2026-12-05T20:28+07:00",
-      "youtube_id": "ahB-Bb3AFNE"
-    },
-    "https://www.facebook.com/share/v/1CaQEKRCCn/": {
-      "attempts": 0,
-      "status": "skipped_duplicate",
-      "title": "มิสซาวัด น.อันนา ท่าจีน วันพฤหัสบดี 26 พ.ย. 2026 : 18.26 น พิธีบูชาขอบพระคุณ วัดนักบุญอันนา ท่าจีน…"
-    },
-    "https://www.facebook.com/share/v/1CeuasBqFH/": {
-      "attempts": 3,
-      "last_check": "2026-12-06T10:44+07:00",
-      "last_error": "ERROR: Unsupported URL: https://www.facebook.com/login/?next=https%3A%2F%2Fwww.facebook.com%2Fstory.php%3Fstory_fbid%3D1885751462601804%26id%3D100003864790229%26rdid%3DZPwCRofERAixNFFC%26share_url%3Dhttps%253A%252F%252Fwww.facebook.com%252Fshare%252Fv%252F1CeuasBqFH%252F&rdid=ZPwCRofERAixNFFC&_fb_no",
-      "status": "skipped_manual",
-      "note": "6 Dec Sunday Mass: login wall, owner uploads by hand"
-    },
-    "https://www.facebook.com/share/v/1Cjbq4HJ29/": {
-      "attempts": 0,
-      "last_check": "2026-12-03T20:39+07:00",
-      "seen_duration": 3898.334,
-      "status": "done",
-      "title": "มิสซาวัดน.อันนา ท่าจีน วันพฤหัสบดี 3 ธ.ค. 2026 : 18.30 น เตรียมรับเสด็จพระคริสตเจ้า ระลึกถึง…",
-      "uploaded_at": "2026-12-03T20:39+07:00",
-      "youtube_id": "6gQ3ayTVWwk"
-    },
-    "https://www.facebook.com/share/v/1EEr1NCURs/": {
-      "attempts": 0,
-      "last_check": "2026-12-04T20:13+07:00",
-      "seen_duration": 1861.807,
-      "status": "done",
-      "title": "มิสซาวันศุกร์ต้นเดือน 4 ธ.ค. 2026 : 18.30 น สัปดาห์ที่ 1เทศกาลเตรียมรับเสด็จพระคริสตเจ้า",
-      "uploaded_at": "2026-12-04T20:14+07:00",
-      "youtube_id": "8bl_kPTY0WM"
-    },
-    "https://www.facebook.com/share/v/1FAYusVvXJ/": {
-      "attempts": 0,
-      "last_check": "2026-12-02T07:28+07:00",
-      "seen_duration": 3670.077,
-      "status": "done",
-      "title": "มิสซาวัดน.อันนา ท่าจีน วันพุธที่ 2 ธ.ค. 2026 : 6.30 น สัปดาห์ที่ 1 เตรียมรับเสด็จพระคริสตเจ้า",
-      "uploaded_at": "2026-12-02T07:28+07:00",
-      "youtube_id": "RulJzk2-y1s"
-    },
-    "https://www.facebook.com/share/v/1JFYpFn23C/": {
-      "attempts": 0,
-      "last_check": "2026-11-30T08:36+07:00",
-      "seen_duration": 4277.501,
-      "status": "done",
-      "title": "มิสซาวัดน.อันนา ท่าจีน วันจันทร์ 30 พ.ย. 2026 : 6.30 น เตรียมรับพระคริสตเจ้า ฉลอง น.อันดรูว์…",
-      "uploaded_at": "2026-11-30T08:37+07:00",
-      "youtube_id": "FRlIjAfmTRI"
-    },
-    "https://www.facebook.com/share/v/1Kxs7PYLKi/": {
-      "attempts": 0,
-      "partial_youtube_id": "bwgcUQAWZaw",
-      "seen_duration": 7598.918,
-      "status": "done",
-      "title": "มิสซาวัดน.อันนา ท่าจีน วันอาทิตย์ที่ 29 พ.ย. 2026 : 9.00 น สัปดาห์ที่ 1 เตรียมรับเสด็จพระคริสตเจ้า",
-      "uploaded_at": "2026-11-29T11:35+07:00",
-      "youtube_id": "rYbNYZOpfo4"
-    },
-    "https://www.facebook.com/share/v/1MR86d7oVj/": {
-      "attempts": 0,
-      "status": "new"
-    },
-    "https://www.facebook.com/share/v/1Q9J8Goia1/": {
-      "attempts": 1,
-      "last_error": "ERROR: Unsupported URL: https://www.facebook.com/login/?next=https%3A%2F%2Fwww.facebook.com%2Fstory.php%3Fstory_fbid%3D2350792388791818%26id%3D100003864790229%26rdid%3DDjg2czI1QpwIOJKF%26share_url%3Dhttps%253A%252F%252Fwww.facebook.com%252Fshare%252Fv%252F1Q9J8Goia1%252F&rdid=Djg2czI1QpwIOJKF&_fb_no",
-      "note": "25 Nov 6.30 Mass, uploaded via share/v/14vZdBUJ51a",
-      "status": "skipped_duplicate"
-    },
-    "https://www.facebook.com/share/v/1WgCWWrDoX/": {
-      "attempts": 0,
-      "status": "done",
-      "title": "มิสซาวัด น.อันนา ท่าจีน วันเสาร์ที่ 28 พ.ย. 2026 : 19.00 น",
-      "uploaded_at": "2026-11-29T01:06+07:00",
-      "youtube_id": "wnfkAhzXYm8"
-    },
-    "https://www.facebook.com/share/v/1f59D1978R/": {
-      "attempts": 2,
-      "last_error": "ERROR: Unsupported URL: https://www.facebook.com/login/?next=https%3A%2F%2Fwww.facebook.com%2Fstory.php%3Fstory_fbid%3D2350792388791818%26id%3D100003864790229%26rdid%3Dwkn13T1jiJNiMetS%26share_url%3Dhttps%253A%252F%252Fwww.facebook.com%252Fshare%252Fv%252F1f59D1978R%252F&rdid=wkn13T1jiJNiMetS&_fb_no",
-      "note": "25 Nov 6.30 Mass, uploaded via share/v/14vZdBUJ51a",
-      "status": "skipped_duplicate"
-    }
+ "initialized": false,
+ "last_alert_day": "2026-12-02",
+ "videos": {
+  "1885751462601804": {
+   "attempts": 1,
+   "last_check": "2026-12-06T10:36+07:00",
+   "last_error": "ERROR: [facebook] 1885751462601804: This video is only available for registered users. Use --cookies-from-browser or --cookies for the authentication. See  https://github.com/yt-dlp/yt-dlp/wiki/FAQ#how-do-i-pass-cookies-to-yt-dlp  for how to manually pass cookies",
+   "note": "6 Dec Sunday Mass: login wall, owner uploads by hand",
+   "status": "skipped_manual"
+  },
+  "2108727919773497": {
+   "attempts": 0,
+   "status": "done",
+   "title": "มิสซาวัด น.อันนา ท่าจีน วันจันทร์ที่ 23 พ.ย. 2026 : 6.30 น ระลึกถึงน.เคลเมนต์ที่1 และน.โคลัมบัน",
+   "uploaded_at": "2026-11-24T11:13"
+  },
+  "https://www.facebook.com/share/v/14vZdBUJ51a/": {
+   "attempts": 0,
+   "status": "done",
+   "title": "มิสซาวัดน.อันนา ท่าจีน วันพุธ 25 พ.ย. 2026 : 6.30 น ระลึกถึง น. กาทารีนา แห่งอเล็กซานเดรีย…",
+   "uploaded_at": "2026-11-26T20:03+07:00",
+   "youtube_id": "fEDrWUgyA6Y"
+  },
+  "https://www.facebook.com/share/v/14ywqvZnbe6/": {
+   "attempts": 0,
+   "status": "done",
+   "title": "มิสซาวัดน.อันนา ท่าจีน วันอังคาร 24 พ.ย. 2026 : 18.30 น ระลึกถึง น. อันดรูว์ ดุงลัก…",
+   "uploaded_at": "2026-11-24T19:57+07:00",
+   "youtube_id": "xKpfG6fLsAw"
+  },
+  "https://www.facebook.com/share/v/19moozqDTV/": {
+   "attempts": 0,
+   "status": "done",
+   "title": "มิสซาวัด น.อันนา ท่าจีน วันศุกร์ 27 พ.ย. 2026 : 6.30 น พิธีบูชาขอบพระคุณ วัดนักบุญอันนา ท่าจีน…",
+   "uploaded_at": "2026-11-27T09:08+07:00",
+   "youtube_id": "ZCN7RPE3P9o"
+  },
+  "https://www.facebook.com/share/v/19uXSySZco/": {
+   "attempts": 0,
+   "seen_duration": 3650.703,
+   "status": "skipped_duplicate",
+   "title": "มิสซาวัด น.อันนา ท่าจีน วันเสาร์ที่ 28 พ.ย. 2026 : 19.00 น"
+  },
+  "https://www.facebook.com/share/v/1BCxXj6wFt/": {
+   "attempts": 0,
+   "last_check": "2026-12-05T20:27+07:00",
+   "seen_duration": 6134.058,
+   "status": "done",
+   "title": "มิสซาวัด น.อันนา ท่าจีน วันเสาร์ 5 ธ.ค. 2026 : 18.28 น พิธีบูชาขอบพระคุณ วัดนักบุญอันนา ท่าจีน…",
+   "uploaded_at": "2026-12-05T20:28+07:00",
+   "youtube_id": "ahB-Bb3AFNE"
+  },
+  "https://www.facebook.com/share/v/1CaQEKRCCn/": {
+   "attempts": 0,
+   "status": "skipped_duplicate",
+   "title": "มิสซาวัด น.อันนา ท่าจีน วันพฤหัสบดี 26 พ.ย. 2026 : 18.26 น พิธีบูชาขอบพระคุณ วัดนักบุญอันนา ท่าจีน…"
+  },
+  "https://www.facebook.com/share/v/1CeuasBqFH/": {
+   "attempts": 3,
+   "last_check": "2026-12-06T10:44+07:00",
+   "last_error": "ERROR: Unsupported URL: https://www.facebook.com/login/?next=https%3A%2F%2Fwww.facebook.com%2Fstory.php%3Fstory_fbid%3D1885751462601804%26id%3D100003864790229%26rdid%3DZPwCRofERAixNFFC%26share_url%3Dhttps%253A%252F%252Fwww.facebook.com%252Fshare%252Fv%252F1CeuasBqFH%252F&rdid=ZPwCRofERAixNFFC&_fb_no",
+   "note": "6 Dec Sunday Mass: login wall, owner uploads by hand",
+   "status": "skipped_manual"
+  },
+  "https://www.facebook.com/share/v/1Cjbq4HJ29/": {
+   "attempts": 0,
+   "last_check": "2026-12-03T20:39+07:00",
+   "seen_duration": 3898.334,
+   "status": "done",
+   "title": "มิสซาวัดน.อันนา ท่าจีน วันพฤหัสบดี 3 ธ.ค. 2026 : 18.30 น เตรียมรับเสด็จพระคริสตเจ้า ระลึกถึง…",
+   "uploaded_at": "2026-12-03T20:39+07:00",
+   "youtube_id": "6gQ3ayTVWwk"
+  },
+  "https://www.facebook.com/share/v/1EEr1NCURs/": {
+   "attempts": 0,
+   "last_check": "2026-12-04T20:13+07:00",
+   "seen_duration": 1861.807,
+   "status": "done",
+   "title": "มิสซาวันศุกร์ต้นเดือน 4 ธ.ค. 2026 : 18.30 น สัปดาห์ที่ 1เทศกาลเตรียมรับเสด็จพระคริสตเจ้า",
+   "uploaded_at": "2026-12-04T20:14+07:00",
+   "youtube_id": "8bl_kPTY0WM"
+  },
+  "https://www.facebook.com/share/v/1FAYusVvXJ/": {
+   "attempts": 0,
+   "last_check": "2026-12-02T07:28+07:00",
+   "seen_duration": 3670.077,
+   "status": "done",
+   "title": "มิสซาวัดน.อันนา ท่าจีน วันพุธที่ 2 ธ.ค. 2026 : 6.30 น สัปดาห์ที่ 1 เตรียมรับเสด็จพระคริสตเจ้า",
+   "uploaded_at": "2026-12-02T07:28+07:00",
+   "youtube_id": "RulJzk2-y1s"
+  },
+  "https://www.facebook.com/share/v/1JFYpFn23C/": {
+   "attempts": 0,
+   "last_check": "2026-11-30T08:36+07:00",
+   "seen_duration": 4277.501,
+   "status": "done",
+   "title": "มิสซาวัดน.อันนา ท่าจีน วันจันทร์ 30 พ.ย. 2026 : 6.30 น เตรียมรับพระคริสตเจ้า ฉลอง น.อันดรูว์…",
+   "uploaded_at": "2026-11-30T08:37+07:00",
+   "youtube_id": "FRlIjAfmTRI"
+  },
+  "https://www.facebook.com/share/v/1Kxs7PYLKi/": {
+   "attempts": 0,
+   "partial_youtube_id": "bwgcUQAWZaw",
+   "seen_duration": 7598.918,
+   "status": "done",
+   "title": "มิสซาวัดน.อันนา ท่าจีน วันอาทิตย์ที่ 29 พ.ย. 2026 : 9.00 น สัปดาห์ที่ 1 เตรียมรับเสด็จพระคริสตเจ้า",
+   "uploaded_at": "2026-11-29T11:35+07:00",
+   "youtube_id": "rYbNYZOpfo4"
+  },
+  "https://www.facebook.com/share/v/1MR86d7oVj/": {
+   "attempts": 0,
+   "status": "new"
+  },
+  "https://www.facebook.com/share/v/1Q9J8Goia1/": {
+   "attempts": 1,
+   "last_error": "ERROR: Unsupported URL: https://www.facebook.com/login/?next=https%3A%2F%2Fwww.facebook.com%2Fstory.php%3Fstory_fbid%3D2350792388791818%26id%3D100003864790229%26rdid%3DDjg2czI1QpwIOJKF%26share_url%3Dhttps%253A%252F%252Fwww.facebook.com%252Fshare%252Fv%252F1Q9J8Goia1%252F&rdid=Djg2czI1QpwIOJKF&_fb_no",
+   "note": "25 Nov 6.30 Mass, uploaded via share/v/14vZdBUJ51a",
+   "status": "skipped_duplicate"
+  },
+  "https://www.facebook.com/share/v/1WgCWWrDoX/": {
+   "attempts": 0,
+   "status": "done",
+   "title": "มิสซาวัด น.อันนา ท่าจีน วันเสาร์ที่ 28 พ.ย. 2026 : 19.00 น",
+   "uploaded_at": "2026-11-29T01:06+07:00",
+   "youtube_id": "wnfkAhzXYm8"
+  },
+  "https://www.facebook.com/share/v/1f59D1978R/": {
+   "attempts": 2,
+   "last_error": "ERROR: Unsupported URL: https://www.facebook.com/login/?next=https%3A%2F%2Fwww.facebook.com%2Fstory.php%3Fstory_fbid%3D2350792388791818%26id%3D100003864790229%26rdid%3Dwkn13T1jiJNiMetS%26share_url%3Dhttps%253A%252F%252Fwww.facebook.com%252Fshare%252Fv%252F1f59D1978R%252F&rdid=wkn13T1jiJNiMetS&_fb_no",
+   "note": "25 Nov 6.30 Mass, uploaded via share/v/14vZdBUJ51a",
+   "status": "skipped_duplicate"
   }
+ }
 }
