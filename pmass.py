@@ -46,7 +46,7 @@ YT_PRIVACY = os.environ.get("YT_PRIVACY", "private")  # private | unlisted | pub
 MAX_AGE_DAYS = 2        # never upload Facebook videos older than this automatically
 LIVE_END_GRACE = timedelta(minutes=10)     # upload only when the stream ended at least this long ago
 LIVE_SURELY_ENDED = timedelta(minutes=30)  # ...and skip the "length stopped growing" check after this
-MAX_ATTEMPTS = 12       # give up on one video after this many failed checks (checks run every 5 minutes)
+MAX_ATTEMPTS = 36       # give up on one video after this many failed checks (every 5 minutes = 3 hours, so a long live that Facebook hides until it ends is not given up early)
 UA = ("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
       "(KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36")
 
