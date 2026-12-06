@@ -551,8 +551,24 @@ def process(vid: str, url: str, state: dict, cookies: str | None, manual: bool, 
 
 
 # Mailbox checks only run in these Thai-time windows (set in the workflow), e.g. "07:00-10:00,17:00-20:00".
+# Days can have their own windows after a ";", e.g. "07:00-10:00,17:00-21:30; Sun 09:00-12:00,17:00-21:30"
+# (day names Mon Tue Wed Thu Fri Sat Sun; several days as "Sat Sun ..."). Other days use the first group.
 # Outside them a check still runs while a sent live is waiting to end, so it is never left behind.
 CHECK_HOURS = os.environ.get("CHECK_HOURS", "")
+DAY_NAMES = ["mon", "tue", "wed", "thu", "fri", "sat", "sun"]
+
+
+def windows_for(now: datetime, spec: str) -> str:
+    default, today = "", DAY_NAMES[now.weekday()]
+    for group in spec.split(";"):
+        words = group.split()
+        days = [w.lower()[:3] for w in words if w[:1].isalpha()]
+        windows = "".join(w for w in words if not w[:1].isalpha())
+        if not days:
+            default = default or windows
+        elif today in days:
+            return windows
+    return default
 
 
 def in_check_hours(now: datetime, spec: str = "") -> bool:
@@ -560,7 +576,9 @@ def in_check_hours(now: datetime, spec: str = "") -> bool:
     if not spec.strip():
         return True
     minutes = now.hour * 60 + now.minute
-    for part in spec.split(","):
+    for part in windows_for(now, spec).split(","):
+        if not part.strip():
+            continue
         start, _, end = part.strip().partition("-")
         h1, m1 = (int(x) for x in start.split(":"))
         h2, m2 = (int(x) for x in end.split(":"))
