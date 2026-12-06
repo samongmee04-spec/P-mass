@@ -2,6 +2,12 @@
  "initialized": false,
  "last_alert_day": "2026-12-02",
  "videos": {
+  "1885751462601804": {
+   "attempts": 1,
+   "last_check": "2026-12-06T10:36+07:00",
+   "last_error": "ERROR: [facebook] 1885751462601804: This video is only available for registered users. Use --cookies-from-browser or --cookies for the authentication. See  https://github.com/yt-dlp/yt-dlp/wiki/FAQ#how-do-i-pass-cookies-to-yt-dlp  for how to manually pass cookies",
+   "status": "error"
+  },
   "2108727919773497": {
    "attempts": 0,
    "status": "done",
