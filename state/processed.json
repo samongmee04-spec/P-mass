@@ -49,6 +49,12 @@
    "status": "skipped_duplicate",
    "title": "มิสซาวัด น.อันนา ท่าจีน วันพฤหัสบดี 26 พ.ย. 2026 : 18.26 น พิธีบูชาขอบพระคุณ วัดนักบุญอันนา ท่าจีน…"
   },
+  "https://www.facebook.com/share/v/1CeuasBqFH/": {
+   "attempts": 1,
+   "last_check": "2026-12-06T10:33+07:00",
+   "last_error": "ERROR: Unsupported URL: https://www.facebook.com/login/?next=https%3A%2F%2Fwww.facebook.com%2Fstory.php%3Fstory_fbid%3D1885751462601804%26id%3D100003864790229%26rdid%3DM9e7GC6po318pcwv%26share_url%3Dhttps%253A%252F%252Fwww.facebook.com%252Fshare%252Fv%252F1CeuasBqFH%252F&rdid=M9e7GC6po318pcwv&_fb_no",
+   "status": "error"
+  },
   "https://www.facebook.com/share/v/1Cjbq4HJ29/": {
    "attempts": 0,
    "last_check": "2026-12-03T20:39+07:00",
