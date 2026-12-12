@@ -100,11 +100,11 @@
    "youtube_id": "6gQ3ayTVWwk"
   },
   "https://www.facebook.com/share/v/1Cn5QQ24Pv/": {
-   "attempts": 1,
-   "last_check": "2026-12-12T20:36+07:00",
-   "last_error": "ERROR: Unsupported URL: https://www.facebook.com/login/?next=https%3A%2F%2Fwww.facebook.com%2Fstory.php%3Fstory_fbid%3D1667502044876767%26id%3D100003864790229%26rdid%3DTqVUcsxC2JSiMtfo%26share_url%3Dhttps%253A%252F%252Fwww.facebook.com%252Fshare%252Fv%252F1Cn5QQ24Pv%252F&rdid=TqVUcsxC2JSiMtfo&_fb_no",
+   "attempts": 2,
+   "last_check": "2026-12-12T20:38+07:00",
+   "last_error": "ERROR: Unsupported URL: https://www.facebook.com/login/?next=https%3A%2F%2Fwww.facebook.com%2Fstory.php%3Fstory_fbid%3D1667502044876767%26id%3D100003864790229%26rdid%3D6fFrhYFarmJQoT42%26share_url%3Dhttps%253A%252F%252Fwww.facebook.com%252Fshare%252Fv%252F1Cn5QQ24Pv%252F&rdid=6fFrhYFarmJQoT42&_fb_no",
    "seen_duration": 4895.524,
-   "status": "waiting"
+   "status": "error"
   },
   "https://www.facebook.com/share/v/1EEr1NCURs/": {
    "attempts": 0,
