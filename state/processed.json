@@ -69,6 +69,12 @@
    "uploaded_at": "2026-12-11T07:38+07:00",
    "youtube_id": "9H7CpKjPizA"
   },
+  "https://www.facebook.com/share/v/1ASeLF6PVK/": {
+   "attempts": 0,
+   "last_check": "2026-12-13T10:36+07:00",
+   "seen_duration": 7505.424,
+   "status": "waiting"
+  },
   "https://www.facebook.com/share/v/1BCxXj6wFt/": {
    "attempts": 0,
    "last_check": "2026-12-05T20:27+07:00",
