@@ -29,6 +29,12 @@
    "uploaded_at": "2026-11-24T19:57+07:00",
    "youtube_id": "xKpfG6fLsAw"
   },
+  "https://www.facebook.com/share/v/1533xhR7iC4/": {
+   "attempts": 0,
+   "last_check": "2026-12-21T07:31+07:00",
+   "seen_duration": 3253.491,
+   "status": "waiting"
+  },
   "https://www.facebook.com/share/v/19moozqDTV/": {
    "attempts": 0,
    "status": "done",
