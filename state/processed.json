@@ -237,6 +237,16 @@
    "attempts": 0,
    "status": "new"
   },
+  "https://www.facebook.com/share/v/1PsHnJvrE1/": {
+   "attempts": 0,
+   "last_check": "2026-12-22T20:09+07:00",
+   "seen_duration": 3311.118,
+   "status": "done",
+   "title": "มิสซาวัด น.อันนา ท่าจีน วันอังคารที่ 22 ธ.ค. 2026 : 18.30 น สัปดาห์ที่ 4 เตรียมรับเสด็จพระคริสตเจ้า",
+   "uploaded_at": "2026-12-22T20:09+07:00",
+   "warnings": [],
+   "youtube_id": "vS2Wuos10Nw"
+  },
   "https://www.facebook.com/share/v/1Q9J8Goia1/": {
    "attempts": 1,
    "last_error": "ERROR: Unsupported URL: https://www.facebook.com/login/?next=https%3A%2F%2Fwww.facebook.com%2Fstory.php%3Fstory_fbid%3D2350792388791818%26id%3D100003864790229%26rdid%3DDjg2czI1QpwIOJKF%26share_url%3Dhttps%253A%252F%252Fwww.facebook.com%252Fshare%252Fv%252F1Q9J8Goia1%252F&rdid=Djg2czI1QpwIOJKF&_fb_no",
