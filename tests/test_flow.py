@@ -138,6 +138,13 @@ def test_dry_run_uploads_and_saves_nothing(monkeypatch, tmp_path, capsys):
     assert not pmass.STATE_FILE.exists()
 
 
+def test_same_link_copied_differently_has_one_record():
+    want = "https://www.facebook.com/share/v/1JSxYNyDBe/"
+    for link in (want, want[:-1], want + "?mibextid=wwXIfr", "https://m.facebook.com/share/v/1JSxYNyDBe?x=123456789012"):
+        assert pmass.record_key(link) == want
+    assert pmass.record_key("https://www.facebook.com/watch/?v=222222222") == "222222222"
+
+
 def test_merge_keeps_records_saved_by_another_run(monkeypatch, tmp_path):
     monkeypatch.setattr(pmass, "STATE_FILE", tmp_path / "processed.json")
     link = "https://www.facebook.com/share/v/abc/"

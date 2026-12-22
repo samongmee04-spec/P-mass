@@ -327,10 +327,21 @@ def process(vid: str, url: str, state: dict, cookies: str | None, dry_run: bool)
 NOT_PUBLIC_RE = re.compile(r"registered users|facebook\.com/login|asks for a login", re.I)
 
 
+def record_key(url: str) -> str:
+    """Name of this video in the state file; the same for every way of copying the same link."""
+    m = re.search(r"(\d{9,20})", url.split("/share/")[0] if "/share/" in url else url)
+    if m:
+        return m.group(1)
+    p = urlparse(url)
+    if "/share/" in p.path or "fb.watch" in p.netloc:
+        host = "fb.watch" if "fb.watch" in p.netloc else "www.facebook.com"
+        return f"https://{host}{p.path.rstrip('/')}/"
+    return url
+
+
 def handle_link(url: str, state: dict, cookies: str | None, dry_run: bool, wait_minutes: int) -> dict:
     """Process one link, waiting for a live to end. Returns the outcome; never raises for a bad link."""
-    m = re.search(r"(\d{9,20})", url)
-    vid = m.group(1) if m else url
+    vid = record_key(url)
     rec = state["videos"].setdefault(vid, {"status": "new", "attempts": 0})
     errors, waited, seen_live = 0, 0, False
     while True:
@@ -386,8 +397,7 @@ def main() -> int:
     url = args.url.strip()
 
     if args.merge_from:
-        m = re.search(r"(\d{9,20})", url)
-        merge_record(m.group(1) if m else url, args.merge_from)
+        merge_record(record_key(url), args.merge_from)
         return 0
 
     result = handle_link(url, load_state(), cookie_file(), args.dry_run, args.wait_minutes)
