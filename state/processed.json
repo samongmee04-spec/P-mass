@@ -180,6 +180,12 @@
    "uploaded_at": "2026-12-12T20:49+07:00",
    "youtube_id": "BTJjizsu4TA"
   },
+  "https://www.facebook.com/share/v/1CveG2wtVS/": {
+   "attempts": 3,
+   "last_check": "2026-12-30T07:07+07:00",
+   "last_error": "ERROR: Unsupported URL: https://www.facebook.com/login/?next=https%3A%2F%2Fwww.facebook.com%2Fstory.php%3Fstory_fbid%3D1229843852898242%26id%3D100003864790229%26rdid%3Dx8vSU7T6MDy6Poq1%26share_url%3Dhttps%253A%252F%252Fwww.facebook.com%252Fshare%252Fv%252F1CveG2wtVS%252F&rdid=x8vSU7T6MDy6Poq1&_fb_no",
+   "status": "not_public"
+  },
   "https://www.facebook.com/share/v/1D99qt4vhT/": {
    "attempts": 0,
    "last_check": "2026-12-24T20:36+07:00",
